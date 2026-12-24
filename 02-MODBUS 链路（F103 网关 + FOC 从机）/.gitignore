@@ -1,0 +1,20 @@
+# 工具运行时产物
+工具/*.url
+工具/.ui_url*
+工具/__pycache__/
+*.pyc
+
+# 编译产物
+程序/F103 网关/Output/
+程序/F103 网关/Listings/
+程序/F103 网关/Objects/
+*.axf
+*.hex
+*.map
+*.o
+*.d
+*.crf
+*.lnp
+*.dep
+*.htm
+*.lst

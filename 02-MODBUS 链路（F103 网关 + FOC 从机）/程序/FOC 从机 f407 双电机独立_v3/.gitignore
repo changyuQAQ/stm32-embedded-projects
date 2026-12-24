@@ -1,0 +1,55 @@
+# ============================================
+# Keil MDK / STM32 工程 Git 忽略规则
+# ============================================
+# ★ OBJ/ 是【纯编译产物目录】: 里面只有 .o/.d/.crf/.axf/.bin/.map 等,
+#   以及 Template.lnp / Template.sct —— 这两个虽然是链接输入, 但实测
+#   UV4 在它们缺失时会自己重新生成(删掉后 -r 全量重建, 0 error,
+#   并且两个文件都被重新写出来了)。所以整个 OBJ/ 都可以不入库。
+OBJ/
+Output/
+Objects/
+Listing/
+DebugConfig/
+
+# ---------- 编译产物文件 ----------
+*.o
+*.d
+*.crf
+*.axf
+*.elf
+*.hex
+*.bin
+*.map
+*.lnp
+*.lst
+*.dep
+*.sct
+*.htm
+*.build_log.*
+*_sct.Bak
+*.Bak
+
+# ---------- Keil 本机界面状态（.uvoptx 含烧录器/Flash算法配置，保留入库）----------
+*.uvguix.*
+JLinkSettings.ini
+
+# ---------- 构建日志 ----------
+# ★ 一条 USER/*.log 覆盖全部: 临时编译/烧写日志是调试残留, 不进库。
+#   想留证据请写进 移植报告.md, 不要留在工程目录里当"文档"。
+USER/*.log
+cli_build.txt
+cli_build_*.txt
+armcc_build.txt
+
+# ---------- Python 缓存与临时报告（验收脚本用）----------
+__pycache__/
+*.pyc
+tools/_out/
+
+# ---------- 编辑器 / 操作系统 ----------
+.vscode/
+.idea/
+Thumbs.db
+desktop.ini
+*~
+*.swp

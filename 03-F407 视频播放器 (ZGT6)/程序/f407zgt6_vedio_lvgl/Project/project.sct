@@ -1,0 +1,29 @@
+; ============================================================================
+;  03 · F407 简约多媒体终端（f407zgt6_vedio_lvgl）分散加载描述
+;
+;  100% 内部 RAM 布局（零外部 SRAM 依赖）：
+;    Flash (0x08000000, 1024 KB) : 固件 + LVGL + FatFs
+;    SRAM1 (0x20000000,  128 KB) : DMA 可达区 —— 视频双块 60KB + 音频 DMA 32KB
+;                                  + LVGL 20 行缓冲 12.5KB + FatFs/全局
+;    CCM   (0x10000000,   64 KB) : 仅 CPU 零等待区 —— FreeRTOS ucHeap (20KB)
+;                                  + 音频 FIFO (16KB) + LVGL TLSF 堆 (24KB)
+; ============================================================================
+
+LR_IROM1 0x08000000 0x00100000  {               ; Flash 1 MB
+  ER_IROM1 0x08000000 0x00100000  {
+    *.o (RESET, +First)
+    *(InRoot$$Sections)
+    .ANY (+RO)
+    .ANY (+XO)
+  }
+
+  RW_IRAM1 0x20000000 0x00020000  {             ; SRAM1 128 KB（DMA 可达）
+    *(.dma_buf)
+    .ANY (+RW +ZI)
+  }
+
+  RW_IRAM2 0x10000000 0x00010000  {             ; CCM 64 KB（仅 CPU）
+    heap_4.o (+ZI)
+    *(.ccm_buf)
+  }
+}
